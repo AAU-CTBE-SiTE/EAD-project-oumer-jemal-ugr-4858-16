@@ -1,3 +1,21 @@
 spring:
   application:
     name: identity-service
+
+  datasource:
+    url: jdbc:postgresql://${IDENTITY_DB_HOST:localhost}:${IDENTITY_DB_PORT:5433}/${IDENTITY_DB_NAME}
+    username: ${IDENTITY_APP_USER}
+    password: ${IDENTITY_APP_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    user: ${IDENTITY_DB_USER}
+    password: ${IDENTITY_DB_PASSWORD}
+
+server:
+  port: 8081
